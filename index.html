@@ -1,0 +1,984 @@
+<!DOCTYPE html>  <html lang="ar" dir="rtl">  <head>  <meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>OMAR® Fashion</title>  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">  <style>  
+  
+*{  
+margin:0;  
+padding:0;  
+box-sizing:border-box;  
+font-family:'Cairo',sans-serif;  
+-webkit-tap-highlight-color:transparent;  
+}  
+  
+body{  
+background:#f8f8f8;  
+overflow-x:hidden;  
+padding-bottom:100px;  
+transition:.3s;  
+}  
+  
+/* DARK MODE */  
+  
+.dark{  
+background:#111;  
+color:#fff;  
+}  
+  
+.dark .card,  
+.dark .bottom-nav,  
+.dark .search-box,  
+.dark .profile-box,  
+.dark #sideMenu,  
+.dark .options select,  
+.dark .cart-box{  
+background:#1b1b1b !important;  
+color:#fff;  
+}  
+  
+/* SPLASH */  
+  
+#splash{  
+position:fixed;  
+top:0;  
+left:0;  
+width:100%;  
+height:100%;  
+background:#111;  
+display:flex;  
+justify-content:center;  
+align-items:center;  
+z-index:999999;  
+animation:hideSplash 2.5s forwards;  
+}  
+  
+.loader-logo{  
+font-size:45px;  
+font-weight:800;  
+color:#c9a227;  
+animation:pulse 1s infinite;  
+}  
+  
+@keyframes pulse{  
+50%{  
+transform:scale(1.1);  
+}  
+}  
+  
+@keyframes hideSplash{  
+100%{  
+opacity:0;  
+visibility:hidden;  
+}  
+}  
+  
+/* HEADER */  
+  
+header{  
+background:#c9a227;  
+padding:18px;  
+display:flex;  
+justify-content:space-between;  
+align-items:center;  
+position:sticky;  
+top:0;  
+z-index:1000;  
+}  
+  
+.logo{  
+font-size:25px;  
+font-weight:800;  
+}  
+  
+.header-icons{  
+display:flex;  
+gap:15px;  
+font-size:24px;  
+align-items:center;  
+}  
+  
+.cart-icon{  
+position:relative;  
+cursor:pointer;  
+}  
+  
+#cartCount{  
+position:absolute;  
+top:-8px;  
+right:-10px;  
+background:red;  
+color:#fff;  
+width:20px;  
+height:20px;  
+font-size:12px;  
+border-radius:50%;  
+display:flex;  
+justify-content:center;  
+align-items:center;  
+font-weight:bold;  
+}  
+  
+/* PAGE */  
+  
+.page{  
+display:none;  
+padding:15px;  
+animation:fade .3s;  
+}  
+  
+.active{  
+display:block;  
+}  
+  
+@keyframes fade{  
+from{  
+opacity:0;  
+transform:translateY(15px);  
+}  
+to{  
+opacity:1;  
+transform:translateY(0);  
+}  
+}  
+  
+/* SLIDER */  
+  
+.slider{  
+display:flex;  
+gap:12px;  
+overflow-x:auto;  
+margin-top:10px;  
+}  
+  
+.slider::-webkit-scrollbar{  
+display:none;  
+}  
+  
+.slider img{  
+width:290px;  
+height:180px;  
+object-fit:cover;  
+border-radius:22px;  
+flex-shrink:0;  
+cursor:pointer;  
+}  
+  
+/* TITLES */  
+  
+.title{  
+font-size:28px;  
+font-weight:800;  
+margin:25px 0 15px;  
+}  
+  
+/* CATEGORIES */  
+  
+.categories{  
+display:grid;  
+grid-template-columns:repeat(2,1fr);  
+gap:15px;  
+}  
+  
+.cat{  
+height:120px;  
+border-radius:24px;  
+display:flex;  
+flex-direction:column;  
+justify-content:center;  
+align-items:center;  
+font-size:21px;  
+font-weight:bold;  
+color:#fff;  
+cursor:pointer;  
+}  
+  
+.cat1{background:#8b5e3c;}  
+.cat2{background:#111;}  
+.cat3{background:#3b6d8c;}  
+.cat4{background:#7c3f58;}  
+  
+/* PRODUCTS */  
+  
+.products{  
+display:grid;  
+grid-template-columns:repeat(2,1fr);  
+gap:15px;  
+margin-top:15px;  
+}  
+  
+.card{  
+background:#fff;  
+border-radius:22px;  
+overflow:hidden;  
+box-shadow:0 4px 15px rgba(0,0,0,.08);  
+cursor:pointer;  
+position:relative;  
+transition:.25s;  
+}  
+  
+.card:active{  
+transform:scale(.97);  
+}  
+  
+.card img{  
+width:100%;  
+height:220px;  
+object-fit:cover;  
+}  
+  
+.info{  
+padding:12px;  
+}  
+  
+.name{  
+font-size:17px;  
+font-weight:700;  
+}  
+  
+.price{  
+margin-top:5px;  
+font-size:19px;  
+font-weight:800;  
+color:#c9a227;  
+}  
+  
+.fav{  
+position:absolute;  
+top:10px;  
+left:10px;  
+width:35px;  
+height:35px;  
+background:#fff;  
+border-radius:50%;  
+display:flex;  
+justify-content:center;  
+align-items:center;  
+font-size:18px;  
+}  
+  
+/* PRODUCT PAGE */  
+  
+.product-img{  
+width:100%;  
+height:380px;  
+object-fit:cover;  
+border-radius:25px;  
+}  
+  
+.product-title{  
+margin-top:18px;  
+font-size:30px;  
+font-weight:800;  
+}  
+  
+.product-price{  
+font-size:26px;  
+font-weight:800;  
+color:#c9a227;  
+margin-top:10px;  
+}  
+  
+.desc{  
+margin-top:12px;  
+line-height:1.9;  
+color:#555;  
+}  
+  
+.options{  
+display:flex;  
+gap:10px;  
+margin-top:20px;  
+}  
+  
+.options select{  
+flex:1;  
+padding:14px;  
+border:none;  
+border-radius:15px;  
+background:#f1f1f1;  
+outline:none;  
+}  
+  
+.rating{  
+margin-top:15px;  
+font-size:22px;  
+}  
+  
+.btn{  
+width:100%;  
+padding:16px;  
+border:none;  
+border-radius:20px;  
+margin-top:20px;  
+font-size:18px;  
+font-weight:bold;  
+background:#c9a227;  
+cursor:pointer;  
+}  
+  
+/* TOP */  
+  
+.top{  
+display:flex;  
+align-items:center;  
+gap:12px;  
+margin-bottom:20px;  
+}  
+  
+.back{  
+font-size:38px;  
+cursor:pointer;  
+}  
+  
+/* SEARCH */  
+  
+.search-box{  
+background:#fff;  
+padding:15px;  
+border-radius:18px;  
+margin-top:15px;  
+}  
+  
+.search-box input{  
+width:100%;  
+border:none;  
+outline:none;  
+font-size:18px;  
+background:none;  
+}  
+  
+/* PROFILE */  
+  
+.profile{  
+text-align:center;  
+padding-top:20px;  
+}  
+  
+.avatar{  
+width:120px;  
+height:120px;  
+margin:auto;  
+border-radius:50%;  
+overflow:hidden;  
+}  
+  
+.avatar img{  
+width:100%;  
+height:100%;  
+object-fit:cover;  
+}  
+  
+.profile-box{  
+background:#fff;  
+border-radius:25px;  
+overflow:hidden;  
+margin-top:25px;  
+}  
+  
+.item{  
+padding:18px;  
+display:flex;  
+justify-content:space-between;  
+align-items:center;  
+border-bottom:1px solid #eee;  
+}  
+  
+/* SIDE MENU */  
+  
+#sideMenu{  
+position:fixed;  
+top:0;  
+right:-260px;  
+width:260px;  
+height:100%;  
+background:#fff;  
+z-index:999999;  
+transition:.3s;  
+padding-top:40px;  
+}  
+  
+#overlay{  
+position:fixed;  
+top:0;  
+left:0;  
+width:100%;  
+height:100%;  
+background:rgba(0,0,0,.4);  
+display:none;  
+z-index:99999;  
+}  
+  
+.menu-top{  
+padding:20px;  
+font-size:24px;  
+font-weight:bold;  
+border-bottom:1px solid #eee;  
+}  
+  
+.menu-item{  
+padding:18px;  
+border-bottom:1px solid #eee;  
+font-size:18px;  
+cursor:pointer;  
+}  
+  
+/* CART */  
+  
+.cart-box{  
+background:#fff;  
+border-radius:20px;  
+overflow:hidden;  
+margin-bottom:15px;  
+}  
+  
+/* BOTTOM NAV */  
+  
+.bottom-nav{  
+position:fixed;  
+bottom:0;  
+left:0;  
+width:100%;  
+height:80px;  
+background:#fff;  
+display:flex;  
+justify-content:space-around;  
+align-items:center;  
+border-top-left-radius:28px;  
+border-top-right-radius:28px;  
+box-shadow:0 -3px 15px rgba(0,0,0,.08);  
+z-index:9999;  
+}  
+  
+.nav-btn{  
+font-size:30px;  
+cursor:pointer;  
+}  
+  
+.active-nav{  
+color:#c9a227;  
+}  
+  
+/* TOAST */  
+  
+.toast{  
+position:fixed;  
+bottom:100px;  
+left:50%;  
+transform:translateX(-50%);  
+background:#111;  
+color:#fff;  
+padding:14px 22px;  
+border-radius:15px;  
+opacity:0;  
+pointer-events:none;  
+transition:.3s;  
+z-index:99999;  
+}  
+  
+.show-toast{  
+opacity:1;  
+bottom:110px;  
+}  
+  
+</style>  </head>  <body>  <!-- SPLASH -->  <div id="splash">  
+<div class="loader-logo">OMAR®</div>  
+</div>  <!-- SIDE MENU -->  <div id="sideMenu">  <div class="menu-top">  
+☰ القائمة  
+</div>  <div class="menu-item" onclick="showPage('home')">  
+🏠 الرئيسية  
+</div>  <div class="menu-item" onclick="openCart()">  
+🛒 السلة  
+</div>  <div class="menu-item">  
+❤️ المفضلة  
+</div>  <div class="menu-item">  
+📦 طلباتي  
+</div>  <div class="menu-item" onclick="toggleDarkMode()">  
+🌙 الوضع الليلي  
+</div>  </div>  <div id="overlay" onclick="closeMenu()"></div>  <!-- HEADER -->  <header>  <div class="header-icons">  
+<span onclick="openMenu()">☰</span>  
+</div>  <div class="logo">OMAR®</div>  <div class="header-icons">  <div class="cart-icon" onclick="openCart()">  
+🛒  
+<span id="cartCount">0</span>  
+</div>  </div>  </header>  <!-- HOME -->  <div class="page active" id="home">  <div class="slider">  <img onclick="openProduct(1)"  
+src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop">
+
+<img onclick="openProduct(2)"  
+src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1200&auto=format&fit=crop">
+
+<img onclick="openProduct(3)"  
+src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop">
+
+</div>  <h2 class="title">الأقسام</h2>  <div class="categories">  <div class="cat cat1" onclick="openCategory('shirts')">  
+👕<br>تيشيرتات  
+</div>  <div class="cat cat2" onclick="openCategory('pants')">  
+👖<br>بناطيل  
+</div>  <div class="cat cat3" onclick="openCategory('shoes')">  
+👟<br>أحذية  
+</div>  <div class="cat cat4" onclick="openCategory('hoodies')">  
+🧥<br>هوديز  
+</div>  </div>  <h2 class="title">وصل حديثاً</h2>  <div class="products" id="homeProducts"></div>  </div>  <!-- CATEGORY -->  <div class="page" id="categoryPage">  <div class="top">  
+<div class="back" onclick="goHome()">→</div>  
+<h2 id="catTitle"></h2>  
+</div>  <div class="products" id="catProducts"></div>  </div>  <!-- PRODUCT -->  <div class="page" id="productPage">  <div class="top">  
+<div class="back" onclick="goBack()">→</div>  
+</div>  <img id="productImg" class="product-img">  <h2 class="product-title" id="productName"></h2>  <div class="product-price" id="productPrice"></div>  <p class="desc">  
+خامة ممتازة ومريحة جداً للإستخدام اليومي والكاجوال.  
+</p>  <div class="options">  <select>  
+<option>اختر المقاس</option>  
+<option>M</option>  
+<option>L</option>  
+<option>XL</option>  
+</select>  <select>  
+<option>اختر اللون</option>  
+<option>أسود</option>  
+<option>أبيض</option>  
+<option>أزرق</option>  
+</select>  </div>  <div class="rating">  
+⭐⭐⭐⭐☆  
+</div>  <button class="btn" onclick="addToCart()">  
+إضافة للسلة 🛒  
+</button>  </div>  <!-- CART PAGE -->  <div class="page" id="cartPage">  <div class="top">  
+<div class="back" onclick="goHome()">→</div>  
+<h2>🛒 السلة</h2>  
+</div>  <div id="cartItems"></div>  <h2 id="totalPrice" style="margin-top:20px">  
+الإجمالي: 0$  
+</h2>  <button class="btn">  
+إتمام الطلب 💳  
+</button>  </div>  <!-- SEARCH -->  <div class="page" id="searchPage">  <h2 class="title">البحث</h2>  <div class="search-box">  
+<input type="text" placeholder="ابحث..." onkeyup="searchProducts(this.value)">  
+</div>  <div class="products" id="searchResults"></div>  </div>  <!-- PROFILE -->  <div class="page" id="profilePage">  <div class="profile">  <div class="avatar">  
+<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">  
+</div>  <h2 style="margin-top:15px">OMAR User</h2>  <p style="margin-top:5px;color:#777">  
++20 100 000 000  
+</p>  <div class="profile-box">  <div class="item">  
+<span>سجل الطلبات</span>  
+<span>›</span>  
+</div>  <div class="item">  
+<span>الكوبونات</span>  
+<span>›</span>  
+</div>  <div class="item">  
+<span>المفضلة</span>  
+<span>›</span>  
+</div>  <div class="item">  
+<span>خدمة العملاء</span>  
+<span>›</span>  
+</div>  </div>  </div>  </div>  <!-- TOAST -->  <div class="toast" id="toast"></div>  <!-- BOTTOM NAV -->  <div class="bottom-nav">  <div class="nav-btn active-nav" onclick="showPage('home',this)">  
+🏠  
+</div>  <div class="nav-btn" onclick="showPage('searchPage',this)">  
+🔍  
+</div>  <div class="nav-btn" onclick="showPage('profilePage',this)">  
+👤  
+</div>  </div>  <script>  
+  
+const products = [  
+  
+{  
+id:1,  
+category:'shirts',  
+name:'تيشيرت أبيض فاخر',  
+price:'120$',  
+img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop'  
+},  
+  
+{  
+id:2,  
+category:'pants',  
+name:'جينز أسود',  
+price:'190$',  
+img:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop'  
+},  
+  
+{  
+id:3,  
+category:'shoes',  
+name:'Nike Air',  
+price:'260$',  
+img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop'  
+},  
+  
+{  
+id:4,  
+category:'hoodies',  
+name:'هودي شتوي',  
+price:'210$',  
+img:'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop'  
+}  
+  
+];  
+  
+/* CART */  
+  
+let cart = JSON.parse(localStorage.getItem("cart")) || [];  
+  
+function updateCart(){  
+  
+document.getElementById("cartCount").innerText = cart.length;  
+  
+}  
+  
+updateCart();  
+  
+/* CURRENT PRODUCT */  
+  
+let currentProduct = null;  
+  
+/* RENDER */  
+  
+function renderProducts(arr,target){  
+  
+let html='';  
+  
+arr.forEach(p=>{  
+  
+html += `  
+  
+<div class="card" onclick="openProduct(${p.id})">  
+  
+<div class="fav">♡</div>  
+  
+<img src="${p.img}">  
+  
+<div class="info">  
+  
+<div class="name">${p.name}</div>  
+  
+<div class="price">${p.price}</div>  
+  
+</div>  
+  
+</div>  
+  
+`;  
+  
+});  
+  
+document.getElementById(target).innerHTML = html;  
+  
+}  
+  
+renderProducts(products,'homeProducts');  
+  
+/* HIDE */  
+  
+function hidePages(){  
+  
+document.querySelectorAll('.page').forEach(page=>{  
+page.classList.remove('active');  
+});  
+  
+}  
+  
+/* SHOW PAGE */  
+  
+function showPage(id,el){  
+  
+hidePages();  
+  
+document.getElementById(id).classList.add('active');  
+  
+document.querySelectorAll('.nav-btn').forEach(btn=>{  
+btn.classList.remove('active-nav');  
+});  
+  
+if(el){  
+el.classList.add('active-nav');  
+}  
+  
+closeMenu();  
+  
+}  
+  
+/* CATEGORY */  
+  
+function openCategory(cat){  
+  
+hidePages();  
+  
+document.getElementById('categoryPage').classList.add('active');  
+  
+let title='';  
+  
+if(cat=='shirts') title='👕 تيشيرتات';  
+if(cat=='pants') title='👖 بناطيل';  
+if(cat=='shoes') title='👟 أحذية';  
+if(cat=='hoodies') title='🧥 هوديز';  
+  
+document.getElementById('catTitle').innerText=title;  
+  
+let filtered = products.filter(p=>p.category==cat);  
+  
+renderProducts(filtered,'catProducts');  
+  
+}  
+  
+/* PRODUCT */  
+  
+function openProduct(id){  
+  
+hidePages();  
+  
+document.getElementById('productPage').classList.add('active');  
+  
+let p = products.find(x=>x.id==id);  
+  
+currentProduct = p;  
+  
+document.getElementById('productImg').src = p.img;  
+document.getElementById('productName').innerText = p.name;  
+document.getElementById('productPrice').innerText = p.price;  
+  
+}  
+  
+/* CART PAGE */  
+  
+function openCart(){  
+  
+hidePages();  
+  
+document.getElementById("cartPage")  
+.classList.add("active");  
+  
+renderCart();  
+  
+}  
+  
+/* RENDER CART */  
+  
+function renderCart(){  
+  
+let container =  
+document.getElementById("cartItems");  
+  
+container.innerHTML = "";  
+  
+let total = 0;  
+  
+if(cart.length === 0){  
+  
+container.innerHTML = `  
+  
+<div style="  
+text-align:center;  
+padding:40px;  
+font-size:20px;  
+opacity:.7;  
+">  
+  
+السلة فارغة 🥺  
+  
+</div>  
+  
+`;  
+  
+}  
+  
+cart.forEach((item,index)=>{  
+  
+total += parseInt(item.price);  
+  
+container.innerHTML += `  
+  
+<div class="cart-box">  
+  
+<img src="${item.img}"  
+style="width:100%;height:220px;object-fit:cover;">  
+  
+<div class="info">  
+  
+<div class="name">  
+${item.name}  
+</div>  
+  
+<div class="price">  
+${item.price}  
+</div>  
+  
+<button class="btn"  
+style="margin-top:10px;background:#111;color:#fff"  
+onclick="removeFromCart(${index})">  
+  
+حذف ❌  
+  
+</button>  
+  
+</div>  
+  
+</div>  
+  
+`;  
+  
+});  
+  
+document.getElementById("totalPrice")  
+.innerText =  
+"الإجمالي: " + total + "$";  
+  
+}  
+  
+/* REMOVE */  
+  
+function removeFromCart(index){  
+  
+cart.splice(index,1);  
+  
+localStorage.setItem(  
+"cart",  
+JSON.stringify(cart)  
+);  
+  
+updateCart();  
+  
+renderCart();  
+  
+showToast("تم حذف المنتج ❌");  
+  
+}  
+  
+/* HOME */  
+  
+function goHome(){  
+  
+hidePages();  
+  
+document.getElementById('home').classList.add('active');  
+  
+}  
+  
+/* BACK */  
+  
+function goBack(){  
+  
+hidePages();  
+  
+document.getElementById('categoryPage').classList.add('active');  
+  
+}  
+  
+/* SEARCH */  
+  
+function searchProducts(value){  
+  
+let filtered = products.filter(p=>{  
+  
+return p.name.toLowerCase().includes(value.toLowerCase());  
+  
+});  
+  
+renderProducts(filtered,'searchResults');  
+  
+}  
+  
+/* TOAST */  
+  
+function showToast(text){  
+  
+let toast = document.getElementById("toast");  
+  
+toast.innerText = text;  
+  
+toast.classList.add("show-toast");  
+  
+setTimeout(()=>{  
+  
+toast.classList.remove("show-toast");  
+  
+},2000);  
+  
+}  
+  
+/* ADD TO CART */  
+  
+function addToCart(){  
+  
+cart.push(currentProduct);  
+  
+localStorage.setItem("cart",JSON.stringify(cart));  
+  
+updateCart();  
+  
+showToast("تمت الإضافة للسلة 🛒");  
+  
+navigator.vibrate(50);  
+  
+}  
+  
+/* DARK MODE */  
+  
+function toggleDarkMode(){  
+  
+document.body.classList.toggle("dark");  
+  
+localStorage.setItem(  
+"darkMode",  
+document.body.classList.contains("dark")  
+);  
+  
+}  
+  
+if(localStorage.getItem("darkMode")==="true"){  
+  
+document.body.classList.add("dark");  
+  
+}  
+  
+/* MENU */  
+  
+function openMenu(){  
+  
+document.getElementById("sideMenu").style.right="0";  
+  
+document.getElementById("overlay").style.display="block";  
+  
+}  
+  
+function closeMenu(){  
+  
+document.getElementById("sideMenu").style.right="-260px";  
+  
+document.getElementById("overlay").style.display="none";  
+  
+}  
+  
+/* FAVORITES */  
+  
+document.addEventListener("click",function(e){  
+  
+if(e.target.classList.contains("fav")){  
+  
+e.stopPropagation();  
+  
+e.target.innerHTML =  
+e.target.innerHTML === "♡" ? "❤️" : "♡";  
+  
+showToast("تم تحديث المفضلة ❤️");  
+  
+}  
+  
+});  
+  
+/* MOBILE BACK */  
+  
+history.pushState({page:"home"},"");  
+  
+window.onpopstate = function(){  
+  
+if(document.getElementById("productPage").classList.contains("active")){  
+  
+hidePages();  
+  
+document.getElementById("categoryPage").classList.add("active");  
+  
+return;  
+  
+}  
+  
+if(document.getElementById("categoryPage").classList.contains("active")){  
+  
+goHome();  
+  
+return;  
+  
+}  
+  
+}  
+  
+</script>  </body>  
+</html>
